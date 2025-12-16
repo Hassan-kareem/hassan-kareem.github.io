@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hassan Kareem</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+    --bg:#0e0e11;
+    --card:#17171c;
+    --text:#f1f1f1;
+    --muted:#9a9a9a;
+    --accent:#d4af37;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+    line-height:1.6;
+}
+
+/* Layout */
+.container{
+    max-width:1000px;
+    margin:auto;
+    padding:40px 20px;
+}
+
+/* Header */
+header{
+    margin-bottom:40px;
+}
+
+header h1{
+    font-size:34px;
+    margin-bottom:6px;
+}
+
+header p{
+    color:var(--muted);
+    font-size:15px;
+}
+
+/* Cards */
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+@media(max-width:800px){
+    .grid{grid-template-columns:1fr}
+}
+
+.card{
+    background:var(--card);
+    padding:22px;
+    border-radius:14px;
+}
+
+/* Section titles */
+h2{
+    font-size:20px;
+    margin-bottom:12px;
+}
+
+/* Buttons */
+.buttons{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-top:16px;
+}
+
+a.btn{
+    text-decoration:none;
+    padding:10px 18px;
+    border-radius:22px;
+    border:1px solid var(--accent);
+    color:var(--accent);
+    font-size:14px;
+}
+
+a.btn.primary{
+    background:var(--accent);
+    color:#000;
+}
+
+/* Footer */
+footer{
+    text-align:center;
+    margin-top:40px;
+    color:#666;
+    font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>Hassan Kareem</h1>
+    <p>
+        Android Developer • Open Source Contributor • Urdu Typography
+    </p>
+</header>
+
+<div class="grid">
+
+    <!-- ABOUT -->
+    <div class="card">
+        <h2>About Me</h2>
+        <p>
+            I build Android-first open-source projects with a special focus
+            on Urdu typography and system-level customization.
+            My work aims to bring elegant and readable Nastaliq fonts
+            to modern Android devices.
+        </p>
+    </div>
+
+    <!-- FOCUS -->
+    <div class="card">
+        <h2>Focus Areas</h2>
+        <p>
+            • Android system customization<br>
+            • Magisk / KernelSU modules<br>
+            • Urdu & Nastaliq typography<br>
+            • Open-source tooling for Android users
+        </p>
+    </div>
+
+    <!-- PROJECT -->
+    <div class="card">
+        <h2>Featured Project</h2>
+        <p>
+            <strong>Nastaliq Urdu Font for Android</strong><br>
+            A carefully crafted Nastaliq font module tested on
+            Android 7–15, designed for real-world Urdu usage
+            across OneUI, OxygenOS and AOSP-based ROMs.
+        </p>
+
+        <div class="buttons">
+            <a class="btn primary"
+               href="https://hassan-kareem.github.io/Nastaliq-Urdu_font/"
+               target="_blank">
+               View Project
+            </a>
+
+            <a class="btn"
+               href="https://github.com/Hassan-kareem/Nastaliq-Urdu_font"
+               target="_blank">
+               GitHub Repo
+            </a>
+        </div>
+    </div>
+
+    <!-- COMMUNITY -->
+    <div class="card">
+        <h2>Community</h2>
+        <p>
+            I actively share updates, guides and releases with
+            the Android customization community.
+        </p>
+
+        <div class="buttons">
+            <a class="btn"
+               href="https://t.me/HassansTechInsights"
+               target="_blank">
+               Telegram Channel
+            </a>
+
+            <a class="btn"
+               href="https://xdaforums.com/t/module-font-nastaliq-urdu-font.4645787/"
+               target="_blank">
+               XDA Thread
+            </a>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    © 2025 Hassan Kareem • Built with GitHub Pages
+</footer>
+
+</div>
+
+</body>
+</html>
