@@ -1,195 +1,501 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-<meta charset="UTF-8">
-<title>Hassan Kareem</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Hassan Kareem — Android Developer &amp; Urdu Typography</title>
+  <meta name="description" content="Hassan Kareem (Hassan Karim) builds Android-first open-source projects focused on Urdu Nastaliq typography, Magisk and KernelSU font modules, and system customization.">
+  <meta name="author" content="Hassan Karim">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0c0c0e" id="theme-color-meta">
+  <meta name="color-scheme" content="dark light">
+  <link rel="canonical" href="https://hassan-kareem.github.io/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
-<style>
-:root{
-    --bg:#0e0e11;
-    --card:#17171c;
-    --text:#f1f1f1;
-    --muted:#9a9a9a;
-    --accent:#d4af37;
-}
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hassan Kareem — Android Developer &amp; Urdu Typography">
+  <meta property="og:description" content="Open-source Android customization and Nastaliq Urdu font modules for rooted and non-rooted devices, from Android 7 to 17.">
+  <meta property="og:url" content="https://hassan-kareem.github.io/">
+  <meta property="og:site_name" content="Hassan Kareem">
+  <meta property="og:image" content="https://hassan-kareem.github.io/assets/hero-ink.jpg">
 
-*{margin:0;padding:0;box-sizing:border-box}
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hassan Kareem — Android Developer &amp; Urdu Typography">
+  <meta name="twitter:description" content="Open-source Android customization and Nastaliq Urdu font modules for rooted and non-rooted devices, from Android 7 to 17.">
+  <meta name="twitter:image" content="https://hassan-kareem.github.io/assets/hero-ink.jpg">
 
-body{
-    background:var(--bg);
-    color:var(--text);
-    font-family: system-ui, -apple-system, Segoe UI, sans-serif;
-    line-height:1.6;
-}
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Hassan Karim",
+    "alternateName": "Hassan Kareem",
+    "url": "https://hassan-kareem.github.io/",
+    "sameAs": [
+      "https://github.com/Hassan-kareem",
+      "https://t.me/HassansTechInsights",
+      "https://xdaforums.com/t/module-font-nastaliq-urdu-font.4645787/"
+    ],
+    "homeLocation": {
+      "@type": "Place",
+      "name": "Jharkhand, India"
+    },
+    "knowsAbout": [
+      "Android Development",
+      "Magisk Modules",
+      "KernelSU Modules",
+      "Urdu Typography",
+      "Nastaliq Fonts"
+    ]
+  }
+  </script>
 
-/* Layout */
-.container{
-    max-width:1000px;
-    margin:auto;
-    padding:40px 20px;
-}
+  <!-- Sync theme before paint to prevent flash -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('hk-theme');
+        var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.getElementById('theme-color-meta');
+        if (meta) {
+          meta.setAttribute('content', theme === 'light' ? '#f6f3ed' : '#0c0c0e');
+        }
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
 
-/* Header */
-header{
-    margin-bottom:40px;
-}
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400&family=JetBrains+Mono:wght@400;500&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
 
-header h1{
-    font-size:34px;
-    margin-bottom:6px;
-}
-
-header p{
-    color:var(--muted);
-    font-size:15px;
-}
-
-/* Cards */
-.grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:20px;
-}
-
-@media(max-width:800px){
-    .grid{grid-template-columns:1fr}
-}
-
-.card{
-    background:var(--card);
-    padding:22px;
-    border-radius:14px;
-}
-
-/* Section titles */
-h2{
-    font-size:20px;
-    margin-bottom:12px;
-}
-
-/* Buttons */
-.buttons{
-    display:flex;
-    gap:12px;
-    flex-wrap:wrap;
-    margin-top:16px;
-}
-
-a.btn{
-    text-decoration:none;
-    padding:10px 18px;
-    border-radius:22px;
-    border:1px solid var(--accent);
-    color:var(--accent);
-    font-size:14px;
-}
-
-a.btn.primary{
-    background:var(--accent);
-    color:#000;
-}
-
-/* Footer */
-footer{
-    text-align:center;
-    margin-top:40px;
-    color:#666;
-    font-size:13px;
-}
-</style>
+  <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-<div class="container">
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" translate="no">Hassan Kareem</a>
 
-<header>
-    <h1>Hassan Kareem</h1>
-    <p>
-        Android Developer • Open Source Contributor • Urdu Typography
-    </p>
-</header>
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#specimen">Specimen</a>
+        <a href="#about">About</a>
+        <a href="#community">Community</a>
+      </nav>
 
-<div class="grid">
+      <div class="header-actions">
+        <button
+          type="button"
+          class="icon-btn theme-toggle"
+          id="theme-toggle"
+          aria-label="Switch to light paper theme"
+          aria-pressed="false"
+        >
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
+          </svg>
+        </button>
 
-    <!-- ABOUT -->
-    <div class="card">
-        <h2>About Me</h2>
-        <p>
-            I build Android-first open-source projects with a special focus
-            on Urdu typography and system-level customization.
-            My work aims to bring elegant and readable Nastaliq fonts
-            to modern Android devices.
-        </p>
+        <button
+          type="button"
+          class="icon-btn menu-toggle"
+          id="menu-toggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 17h16"/>
+          </svg>
+          <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
     </div>
+  </header>
 
-    <!-- FOCUS -->
-    <div class="card">
-        <h2>Focus Areas</h2>
-        <p>
-            • Android system customization<br>
-            • Magisk / KernelSU modules<br>
-            • Urdu & Nastaliq typography<br>
-            • Open-source tooling for Android users
-        </p>
+  <!-- Mobile Navigation Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation" hidden>
+    <div class="mobile-drawer-links">
+      <a href="#work">Work</a>
+      <a href="#specimen">Specimen</a>
+      <a href="#about">About</a>
+      <a href="#community">Community</a>
     </div>
+    <div class="mobile-drawer-footer">
+      <a class="btn btn-primary" href="https://hassan-kareem.github.io/Nastaliq-Urdu_font/" target="_blank" rel="noopener noreferrer">
+        View Nastaliq Project
+      </a>
+      <a class="btn btn-quiet" href="https://github.com/Hassan-kareem" target="_blank" rel="noopener noreferrer">
+        GitHub Profile
+      </a>
+    </div>
+  </nav>
 
-    <!-- PROJECT -->
-    <div class="card">
-        <h2>Featured Project</h2>
-        <p>
-            <strong>Nastaliq Urdu Font for Android</strong><br>
-            A carefully crafted Nastaliq font module tested on
-            Android 7–15, designed for real-world Urdu usage
-            across OneUI, OxygenOS and AOSP-based ROMs.
-        </p>
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy hero-enter">
+          <h1 class="hero-title" translate="no">Hassan Kareem</h1>
+          <p class="hero-lead">
+            Android developer shaping Urdu Nastaliq typography and open-source system modules for modern phones.
+          </p>
+          <p class="hero-sub">
+            Building readable, dependable font modules across OneUI, OxygenOS, and AOSP-based ROMs from Jharkhand, India.
+          </p>
 
-        <div class="buttons">
-            <a class="btn primary"
-               href="https://hassan-kareem.github.io/Nastaliq-Urdu_font/"
-               target="_blank">
-               View Project
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#work">Explore Projects</a>
+            <a class="btn btn-secondary" href="https://github.com/Hassan-kareem" target="_blank" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/>
+              </svg>
+              GitHub
             </a>
-
-            <a class="btn"
-               href="https://github.com/Hassan-kareem/Nastaliq-Urdu_font"
-               target="_blank">
-               GitHub Repo
-            </a>
+          </div>
         </div>
-    </div>
 
-    <!-- COMMUNITY -->
-    <div class="card">
-        <h2>Community</h2>
-        <p>
-            I actively share updates, guides and releases with
-            the Android customization community.
-        </p>
+        <figure class="hero-plate hero-enter hero-enter-delay">
+          <picture>
+            <source srcset="assets/hero-ink.webp" type="image/webp">
+            <img
+              src="assets/hero-ink.jpg"
+              alt=""
+              width="1152"
+              height="864"
+              fetchpriority="high"
+              decoding="async"
+              class="hero-plate-img"
+            >
+          </picture>
+          <div class="hero-plate-scrim" aria-hidden="true"></div>
+          <figcaption class="hero-plate-caption">
+            <span class="urdu-mark" lang="ur" dir="rtl" translate="no">حسن کریم</span>
+            <span class="urdu-sub" lang="ur" dir="rtl">نستعلیق اردو فونٹ</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
 
-        <div class="buttons">
-            <a class="btn"
-               href="https://t.me/HassansTechInsights"
-               target="_blank">
-               Telegram Channel
-            </a>
-
-            <a class="btn"
-               href="https://xdaforums.com/t/module-font-nastaliq-urdu-font.4645787/"
-               target="_blank">
-               XDA Thread
-            </a>
+    <!-- Selected Work -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-head">
+          <h2>Selected Work</h2>
+          <p class="section-desc">
+            Font modules and Android system repositories shared publicly on GitHub.
+          </p>
         </div>
+
+        <!-- Flagship Project -->
+        <article class="flagship" aria-labelledby="flagship-title">
+          <div class="flagship-main">
+            <div class="flagship-top">
+              <h3 id="flagship-title">Nastaliq Urdu Font for Android</h3>
+              <span class="version-note" translate="no">v5.2 / v3.3</span>
+            </div>
+
+            <p class="flagship-body">
+              A carefully crafted suite of Nastaliq Urdu font modules — Jameel Noori Nastaleeq (Kasheeda and Regular), Noto Nastaliq Urdu, and Mehr Nastaliq — tested for real-world Urdu reading across OneUI, OxygenOS, and AOSP-based ROMs on Android 7 through 17.
+            </p>
+
+            <div class="variant-list" role="group" aria-label="Direct module downloads">
+              <a class="variant-pill" href="https://github.com/Hassan-kareem/Nastaliq-Urdu_font/releases/download/Noori-Kasheeda-v5.2/Nastaliq-Urdu_Kasheeda-v5.2.zip" target="_blank" rel="noopener noreferrer">
+                <span>Noori Kasheeda</span>
+                <span class="mono" translate="no">v5.2</span>
+              </a>
+              <a class="variant-pill" href="https://github.com/Hassan-kareem/Nastaliq-Urdu_font/releases/download/Noori-Regular-v5.2/Nastaliq-Urdu_Regular-v5.2.zip" target="_blank" rel="noopener noreferrer">
+                <span>Noori Regular</span>
+                <span class="mono" translate="no">v5.2</span>
+              </a>
+              <a class="variant-pill" href="https://github.com/Hassan-kareem/Nastaliq-Urdu_font/releases/download/NotoNastaliq-v3.3/NotoNastaliqUrdu-v3.3.zip" target="_blank" rel="noopener noreferrer">
+                <span>Noto Nastaliq</span>
+                <span class="mono" translate="no">v3.3</span>
+              </a>
+              <a class="variant-pill" href="https://github.com/Hassan-kareem/Nastaliq-Urdu_font/releases/download/MehrNastaliq-v3.3/Mehr_Nastaliq-Urdu-v3.3.zip" target="_blank" rel="noopener noreferrer">
+                <span>Mehr Nastaliq</span>
+                <span class="mono" translate="no">v3.3</span>
+              </a>
+            </div>
+
+            <div class="cta-row">
+              <a class="btn btn-primary" href="https://hassan-kareem.github.io/Nastaliq-Urdu_font/" target="_blank" rel="noopener noreferrer">
+                View Project Site
+              </a>
+              <a class="btn btn-secondary" href="https://github.com/Hassan-kareem/Nastaliq-Urdu_font" target="_blank" rel="noopener noreferrer">
+                GitHub Repo
+              </a>
+              <a class="btn btn-quiet" href="https://github.com/Hassan-kareem/Nastaliq-Urdu_font/tree/Non-Rooted" target="_blank" rel="noopener noreferrer">
+                Non-Rooted Guide
+              </a>
+            </div>
+          </div>
+
+          <aside class="flagship-facts" aria-label="Project figures">
+            <dl class="fact-list">
+              <div class="fact-item">
+                <dt>Release downloads</dt>
+                <dd class="tabular" id="download-count">20,315+</dd>
+              </div>
+              <div class="fact-item">
+                <dt>Supported Android</dt>
+                <dd class="tabular">7 – 17</dd>
+              </div>
+              <div class="fact-item">
+                <dt>Install modes</dt>
+                <dd>Magisk, KernelSU, Non-Rooted</dd>
+              </div>
+              <div class="fact-item">
+                <dt>GitHub stars</dt>
+                <dd class="tabular">26</dd>
+              </div>
+            </dl>
+          </aside>
+
+          <!-- Practical Safe Install Disclosure -->
+          <details class="install-disclosure">
+            <summary>
+              <span>Safe installation guide for Android 15–17</span>
+              <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </summary>
+            <div class="disclosure-content">
+              <p class="safety-note">
+                Keep English or your default language at position #1. Setting Urdu as the primary system language can trigger a SystemUI crash or black screen on Android 15, 16, and 17.
+              </p>
+              <ol class="step-list">
+                <li>Flash your chosen ZIP variant in Magisk or KernelSU.</li>
+                <li>Open Settings, Languages and input, then add Urdu below your main language at #2 or lower.</li>
+                <li>Reboot once — WhatsApp, browsers, and social apps will render Urdu in Nastaliq cleanly.</li>
+              </ol>
+            </div>
+          </details>
+        </article>
+
+        <!-- Secondary Repositories — Ruled Editorial List -->
+        <div class="repo-section">
+          <h3 class="subheading">More on GitHub</h3>
+          <ul class="repo-list">
+            <li>
+              <a class="repo-row" href="https://github.com/Hassan-kareem/local_manifests" target="_blank" rel="noopener noreferrer">
+                <div class="repo-meta">
+                  <span class="repo-name" translate="no">local_manifests</span>
+                  <span class="repo-desc">Manifest configurations for building custom Android ROMs from source.</span>
+                </div>
+                <span class="repo-tag">Source</span>
+                <svg class="row-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"/>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a class="repo-row" href="https://github.com/Hassan-kareem/DrawAnywhere" target="_blank" rel="noopener noreferrer">
+                <div class="repo-meta">
+                  <span class="repo-name" translate="no">DrawAnywhere</span>
+                  <span class="repo-desc">Android overlay application for drawing directly on top of other apps.</span>
+                </div>
+                <span class="repo-tag">Kotlin, Fork</span>
+                <svg class="row-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"/>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a class="repo-row" href="https://github.com/Hassan-kareem/android_device_xiaomi_mido" target="_blank" rel="noopener noreferrer">
+                <div class="repo-meta">
+                  <span class="repo-name" translate="no">android_device_xiaomi_mido</span>
+                  <span class="repo-desc">Treble device tree configuration for Xiaomi Redmi Note 4 (mido).</span>
+                </div>
+                <span class="repo-tag">C++, Fork</span>
+                <svg class="row-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"/>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a class="repo-row" href="https://github.com/Hassan-kareem/crave_aosp_builder" target="_blank" rel="noopener noreferrer">
+                <div class="repo-meta">
+                  <span class="repo-name" translate="no">crave_aosp_builder</span>
+                  <span class="repo-desc">Workflow scripts for compiling Android ROMs using GitHub Actions.</span>
+                </div>
+                <span class="repo-tag">Shell, Fork</span>
+                <svg class="row-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"/>
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Urdu Nastaliq Specimen -->
+    <section class="section" id="specimen">
+      <div class="container">
+        <div class="section-head">
+          <h2>Nastaliq Specimen</h2>
+          <p class="section-desc">
+            Type your own Urdu text or pick a preset below to preview how Noto Nastaliq Urdu renders with generous line spacing and RTL shaping.
+          </p>
+        </div>
+
+        <div class="specimen-stage">
+          <div class="specimen-controls">
+            <div class="preset-group" role="group" aria-label="Sample Urdu phrases">
+              <button type="button" class="chip is-active" data-preset="اردو زبان کی نفاست، ہر اسکرین پر" aria-pressed="true">Elegance</button>
+              <button type="button" class="chip" data-preset="خوش آمدید، جہاں الفاظ فن بن جائیں" aria-pressed="false">Welcome</button>
+              <button type="button" class="chip" data-preset="دل کی بات اردو نستعلیق میں کہیے" aria-pressed="false">Calligraphy</button>
+              <button type="button" class="chip" data-preset="سفرِ زندگی میں حروف کی روشنی" aria-pressed="false">Verse</button>
+            </div>
+
+            <div class="control-row">
+              <div class="weight-toggle" role="group" aria-label="Font weight">
+                <button type="button" class="seg-btn is-active" data-weight="400" aria-pressed="true">Regular</button>
+                <button type="button" class="seg-btn" data-weight="700" aria-pressed="false">Bold</button>
+              </div>
+
+              <div class="size-control">
+                <label for="specimen-size">Size <output id="specimen-size-out" for="specimen-size" class="tabular">44 px</output></label>
+                <input
+                  type="range"
+                  id="specimen-size"
+                  name="specimen-size"
+                  min="26"
+                  max="68"
+                  step="2"
+                  value="44"
+                  aria-valuetext="44 pixels"
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="specimen-canvas">
+            <label class="sr-only" for="specimen-input">Editable Urdu Nastaliq preview text</label>
+            <textarea
+              id="specimen-input"
+              name="specimen-input"
+              class="specimen-input"
+              dir="rtl"
+              lang="ur"
+              rows="2"
+              spellcheck="false"
+              autocomplete="off"
+              placeholder="یہاں اردو لکھ کر دیکھیں…"
+            >اردو زبان کی نفاست، ہر اسکرین پر</textarea>
+          </div>
+
+          <div class="specimen-footer">
+            <span class="specimen-hint">Rendered live with Noto Nastaliq Urdu, right-to-left.</span>
+            <div class="specimen-actions">
+              <span class="copy-status" id="specimen-status" role="status" aria-live="polite"></span>
+              <button type="button" class="text-btn" id="specimen-reset">Reset</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="specimen-copy">Copy text</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Focus Areas -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <h2>About</h2>
+          <p>
+            I’m Hassan Karim (also styled Hassan Kareem online), a second-year intermediate student and Android developer from Jharkhand, India.
+          </p>
+          <p>
+            I build Android-first open-source projects with a special focus on Urdu typography and system-level customization. My goal is simple: make authentic, readable Nastaliq fonts work reliably on modern Android devices without breaking system interfaces.
+          </p>
+        </div>
+
+        <div class="focus-panel">
+          <h3>Focus Areas</h3>
+          <ul class="ruled-list">
+            <li>Android system customization</li>
+            <li>Magisk &amp; KernelSU font modules</li>
+            <li>Urdu &amp; Nastaliq typography</li>
+            <li>Open-source tooling for Android users</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Community -->
+    <section class="section section-last" id="community">
+      <div class="container">
+        <div class="section-head">
+          <h2>Community</h2>
+          <p class="section-desc">
+            Updates, release notes, troubleshooting logs, and guides shared with the Android customization community.
+          </p>
+        </div>
+
+        <div class="channel-grid">
+          <a class="channel-item" href="https://t.me/HassansTechInsights" target="_blank" rel="noopener noreferrer">
+            <div class="channel-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m22 2-7 20-4-9-9-4Z"/>
+                <path d="M22 2 11 13"/>
+              </svg>
+            </div>
+            <div class="channel-copy">
+              <h3>Telegram Channel</h3>
+              <p>Release announcements, Android tips, and direct update notes on <span translate="no">@HassansTechInsights</span>.</p>
+            </div>
+            <svg class="row-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7M7 7h10v10"/>
+            </svg>
+          </a>
+
+          <a class="channel-item" href="https://xdaforums.com/t/module-font-nastaliq-urdu-font.4645787/" target="_blank" rel="noopener noreferrer">
+            <div class="channel-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+            </div>
+            <div class="channel-copy">
+              <h3>XDA Developers Thread</h3>
+              <p>Device compatibility reports, logcat debugging help, and community discussion.</p>
+            </div>
+            <svg class="row-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7M7 7h10v10"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; <span id="footer-year">2026</span> Hassan Kareem. Built with GitHub Pages.</p>
+      <div class="footer-links">
+        <a href="https://github.com/Hassan-kareem" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/Hassan-kareem/Nastaliq-Urdu_font/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://t.me/HassansTechInsights" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href="#top">Back to top</a>
+      </div>
     </div>
+  </footer>
 
-</div>
-
-<footer>
-    © 2025 Hassan Kareem • Built with GitHub Pages
-</footer>
-
-</div>
-
+  <script src="script.js" defer></script>
 </body>
 </html>
